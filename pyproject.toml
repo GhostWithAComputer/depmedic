@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depmedic"
+version = "0.1.0"
+description = "Update Python dependencies one at a time, test each one, keep only what passes"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["dependencies", "updates", "security", "requirements", "pip"]
+dependencies = [
+    "packaging>=22",
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.scripts]
+depmedic = "depmedic.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["depmedic"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
